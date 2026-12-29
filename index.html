@@ -1370,9 +1370,18 @@
     }
 
     function rgbToHex(rgb) {
-      if (!rgb) return null;
-      const toHex = n => Math.round((n || 0) * 255).toString(16).padStart(2, '0');
-      return `#${toHex(rgb.red)}${toHex(rgb.green)}${toHex(rgb.blue)}`.toUpperCase();
+      if (!rgb || typeof rgb !== 'object') return null;
+      const r = Number(rgb.red ?? 0);
+      const g = Number(rgb.green ?? 0);
+      const b = Number(rgb.blue ?? 0);
+      const toHex = n => Math.max(0, Math.min(255, Math.round(n * 255))).toString(16).padStart(2, '0');
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+    }
+
+    function isDefaultSheetBg(hex) {
+      if (!hex) return true;
+      const u = hex.toUpperCase();
+      return u === '#FFFFFF' || u === '#FEFEFE' || u === '#FDFDFD';
     }
 
     function getTextColor(bgHex) {
@@ -1388,18 +1397,51 @@
       if (!val) return '#2e6f4e';
       const s = String(val).trim();
       if (/^#?[0-9a-f]{6}$/i.test(s)) return s.startsWith('#') ? s.toUpperCase() : `#${s.toUpperCase()}`;
+      if (/^#?[0-9a-f]{3}$/i.test(s)) {
+        const clean = s.replace('#', '').toUpperCase();
+        return '#' + clean.split('').map(ch => ch + ch).join('');
+      }
+      const rgbMatch = s.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/i);
+      if (rgbMatch) {
+        const toHex = n => Math.max(0, Math.min(255, Number(n))).toString(16).padStart(2, '0');
+        return `#${toHex(rgbMatch[1])}${toHex(rgbMatch[2])}${toHex(rgbMatch[3])}`.toUpperCase();
+      }
       const dict = {
         blanco: '#f4f1ea', crema: '#ece5d3', negro: '#161817', verde: '#2e6f4e',
-        'verde oscuro': '#1d4d35', rojo: '#b83227', granate: '#6e1d27',
-        azul: '#24528a', 'azul marino': '#122640', celeste: '#6da6c9',
-        amarillo: '#d49b35', dorado: '#b6892e', naranja: '#c95c24',
-        morado: '#5c3b7a', rosa: '#b85378', gris: '#7a7d7a', marfil: '#FFFDD0'
+        'verde oscuro': '#1d4d35', 'verde claro': '#4da674',
+        rojo: '#b83227', granate: '#6e1d27', burdeos: '#6e1d27', vino: '#6e1d27',
+        azul: '#24528a', 'azul marino': '#122640', 'azul oscuro': '#122640',
+        'azul claro': '#6da6c9', 'azul cielo': '#6da6c9', celeste: '#6da6c9',
+        'azul grizzlies': '#5D76A9', 'grizzlies': '#5D76A9',
+        amarillo: '#d49b35', dorado: '#b6892e', oro: '#b6892e',
+        naranja: '#c95c24', morado: '#5c3b7a', violeta: '#5c3b7a', lila: '#8a6bb8',
+        rosa: '#b85378', gris: '#7a7d7a', 'gris oscuro': '#4a4d4a', 'gris claro': '#b5b8b5',
+        plata: '#b8bec2', plateado: '#b8bec2', marfil: '#FFFDD0', beige: '#e6dcc5',
+        marron: '#6b4423', cafe: '#6b4423', turquesa: '#1f8a8a', cian: '#2b9eb3'
       };
-      return dict[normalizeText(s)] || '#2e6f4e';
+      const key = normalizeText(s);
+      if (dict[key]) return dict[key];
+      // Soporte para combinaciones o palabras sueltas ("azul / marino", "azul-marino")
+      const tokens = key.split(/[\s/,+-]+/).filter(Boolean);
+      for (const t of tokens) {
+        if (dict[t]) return dict[t];
+      }
+      return '#2e6f4e';
+    }
+
+    function getSheetBgHex(d, slot) {
+      const bg = d?.colors?.[slot]?.bg;
+      if (bg && /^#?[0-9a-f]{6}$/i.test(String(bg).trim())) {
+        const s = String(bg).trim();
+        return (s.startsWith('#') ? s : `#${s}`).toUpperCase();
+      }
+      return '';
     }
 
     function resolveItemColor(d, slot) {
-      return d.colors?.[slot]?.bg || colorHex(d[slot]);
+      const sheetBg = getSheetBgHex(d, slot);
+      if (sheetBg) return sheetBg;
+      return colorHex(d?.[slot]);
     }
 
     function renderColorSwatches(c1, c2) {
@@ -1633,7 +1675,7 @@
           const fmtResp = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?fields=${fields}&key=${API_KEY}`);
           if (fmtResp.ok) {
             const fmtJson = await fmtResp.json();
-            const sheet = fmtJson.sheets?.find(s => s.properties.title === 'Camisetas');
+            const sheet = fmtJson.sheets?.find(s => normalizeText(s.properties?.title) === 'camisetas') || fmtJson.sheets?.[0];
             formatRows = sheet?.data?.[0]?.rowData || [];
           }
         } catch (_) {}
@@ -1735,9 +1777,10 @@
     }
 
     function getSlotHex(d, slot) {
-      const val = resolveItemColor(d, slot);
-      if (!val && !d[slot]) return '';
-      return colorHex(val || d[slot]).toUpperCase();
+      const sheetBg = getSheetBgHex(d, slot);
+      if (sheetBg) return sheetBg;
+      if (!d?.[slot]) return '';
+      return colorHex(d[slot]).toUpperCase();
     }
 
     function renderColorRow(barId, label, slot, activeHex, onSelect) {
@@ -1748,7 +1791,7 @@
         const hex = getSlotHex(d, slot);
         if (hex) hexSet.add(hex);
       });
-      const colors = [...hexSet];
+      const colors = [...hexSet].sort((a, b) => a.localeCompare(b));
       if (!colors.length) {
         bar.innerHTML = '';
         return;
