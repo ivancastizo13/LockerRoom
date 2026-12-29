@@ -8,7 +8,7 @@
   <title>El Vestuario de Castizo — Archivo &amp; Colección</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-canvas: #0e1110;
@@ -29,6 +29,7 @@
       --radius-md: 8px;
       --max-w: 1440px;
       --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
       --font-sans: 'Outfit', system-ui, sans-serif;
       --font-mono: 'Space Mono', monospace;
     }
@@ -72,47 +73,6 @@
     .masthead {
       border-bottom: 1px solid var(--line-strong);
       background: var(--bg-surface);
-    }
-
-    .masthead-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 28px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .masthead-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--amber);
-    }
-
-    .status-dot.live {
-      background: var(--pitch-bright);
-    }
-
-    .status-dot.fallback {
-      background: #c86d51;
-    }
-
-    .masthead-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .ghost-btn {
@@ -384,6 +344,54 @@
       border-top: 1px solid var(--line);
     }
 
+    /* Filtro por color principal y secundario */
+    .color-filters-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .color-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-filter-label {
+      min-width: 128px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .color-filter-dot {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .color-filter-dot:hover {
+      transform: scale(1.15);
+      border-color: var(--text-main);
+    }
+
+    .color-filter-dot.active {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--amber);
+      transform: scale(1.1);
+    }
+
     .active-chips {
       display: flex;
       flex-wrap: wrap;
@@ -450,6 +458,50 @@
       font-family: var(--font-mono);
       font-size: 13px;
       color: var(--text-soft);
+    }
+
+    /* Skeleton loader */
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .skeleton-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .skeleton-media {
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+
+    .skeleton-body {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skeleton-line {
+      height: 12px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.06);
+      animation: shimmer 1.4s infinite linear;
+      background-size: 200% 100%;
+    }
+
+    .skeleton-line.short { width: 45%; }
+    .skeleton-line.title { height: 22px; width: 78%; }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
 
     .group-heading {
@@ -1013,6 +1065,14 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
+    /* Modificador solo para los chips inline de Corte / Patrón (sin tocar el apartado "Colores") */
+    .color-swatch-chip--inline {
+      width: 14px;
+      height: 14px;
+      vertical-align: -2px;
+      margin: 0 3px;
+    }
+
     .modal-notes {
       margin-top: 16px;
       padding: 13px 14px;
@@ -1090,7 +1150,8 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .gallery {
+      .gallery,
+      .skeleton-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
       }
@@ -1132,7 +1193,7 @@
   <section class="controls" aria-label="Controles de archivo">
     <div class="controls-inner">
       <div class="sports-strip" id="sportsTabs"></div>
-      <input type="search" id="search" class="search-input" placeholder="Buscar equipo, club, dorsal, jugador, año..." autocomplete="off">
+      <input type="search" id="search" class="search-input" placeholder="Buscar equipo, club, dorsal, jugador, año... (atajo /)" autocomplete="off">
       <select id="sortSelect" class="select-control" aria-label="Ordenar colección">
         <option value="rawid-desc">Orden de archivo</option>
         <option value="temporada-desc">Temporada: recientes</option>
@@ -1143,6 +1204,7 @@
         <option value="numero-desc">Dorsal: mayor a menor</option>
       </select>
       <div class="toolbar-right">
+        <button type="button" class="ghost-btn" id="btnRandom" title="Abrir una camiseta al azar">Aleatoria</button>
         <button type="button" class="ghost-btn" id="filterToggle" aria-expanded="false">
           Filtros <span id="filterCount"></span>
         </button>
@@ -1156,6 +1218,10 @@
 
     <div class="drawer-filters" id="drawerFilters">
       <div class="filters-grid" id="filterGroup"></div>
+      <div class="color-filters-wrap">
+        <div class="color-filter-bar" id="color1FilterBar"></div>
+        <div class="color-filter-bar" id="color2FilterBar"></div>
+      </div>
     </div>
     <div class="active-chips" id="activeChips"></div>
   </section>
@@ -1169,7 +1235,13 @@
   </div>
 
   <main class="content">
-    <div class="state-box" id="stateBox">Sincronizando archivo con Google Sheets...</div>
+    <div class="state-box" id="stateBox" style="display:none;"></div>
+    <div class="skeleton-grid" id="skeletonLoader" aria-hidden="true">
+      <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div></div></div>
+    </div>
     <div id="galleryContainer"></div>
 
     <div class="table-wrap" id="tableView" style="display:none;">
@@ -1248,14 +1320,14 @@
         club: 'Real Betis Balompié', pais: 'España', tipo: 'Local', edicion: 'Liga',
         marca: 'Kappa', color1: 'Verde', color2: 'Blanco', numero: '10', nombre: 'FINIDI',
         autenticidad: 'Original', deporte: 'Fútbol',
-        detalleCamiseta: 'Franjas verticales', url: '', notas: 'Ejemplo sin conexión.'
+        detalleCamiseta: 'Franjas verticales', url: '', notas: 'Ejemplo sin conexión.', colors: {}
       },
       {
         camId: 'CAM-2', rawId: 1, temporada: '2026/27', equipo: 'Real Betis Balompié',
         club: 'Real Betis Balompié', pais: 'España', tipo: 'Local', edicion: 'Champions League',
         marca: 'Hummel', color1: 'Verde', color2: 'Blanco', numero: '22', nombre: 'ISCO',
         autenticidad: 'Réplica Oficial', deporte: 'Fútbol',
-        detalleCamiseta: 'Franjas verticales', url: '', notas: 'Ejemplo sin conexión.'
+        detalleCamiseta: 'Franjas verticales', url: '', notas: 'Ejemplo sin conexión.', colors: {}
       }
     ];
 
@@ -1265,11 +1337,12 @@
     let currentView = 'grid';
     let activeSport = '';
     let activeDecade = '';
+    let activeColor1 = '';
+    let activeColor2 = '';
     let groupByDecade = false;
-    const githubFolderCache = new Map();
 
     function normalizeText(v) {
-      return String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+      return String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
     }
 
     function escapeHtml(v) {
@@ -1320,9 +1393,13 @@
         'verde oscuro': '#1d4d35', rojo: '#b83227', granate: '#6e1d27',
         azul: '#24528a', 'azul marino': '#122640', celeste: '#6da6c9',
         amarillo: '#d49b35', dorado: '#b6892e', naranja: '#c95c24',
-        morado: '#5c3b7a', rosa: '#b85378', gris: '#7a7d7a'
+        morado: '#5c3b7a', rosa: '#b85378', gris: '#7a7d7a', marfil: '#FFFDD0'
       };
       return dict[normalizeText(s)] || '#2e6f4e';
+    }
+
+    function resolveItemColor(d, slot) {
+      return d.colors?.[slot]?.bg || colorHex(d[slot]);
     }
 
     function renderColorSwatches(c1, c2) {
@@ -1352,11 +1429,18 @@
 
       const h1 = color1 ? colorHex(color1) : '';
       const h2 = color2 ? colorHex(color2) : '';
-      const inlineSwatch = hex => `<span class="color-swatch-chip" style="width:14px;height:14px;vertical-align:middle;margin:0 3px;" title="${escapeHtml(hex)}" aria-label="Color"></span>`;
+      const inlineSwatch = hex => `<span class="color-swatch-chip color-swatch-chip--inline" style="background:${escapeHtml(hex)};" title="${escapeHtml(hex)}" aria-label="Color"></span>`;
 
       let html = escapeHtml(text);
-      if (h1) html = html.replace(/\bcolor\s*1\b/gi, inlineSwatch(h1));
-      if (h2) html = html.replace(/\bcolor\s*2\b/gi, inlineSwatch(h2));
+      const replaceColorSlot = (source, slotNum, hex) => {
+        if (!hex) return source;
+        return source.replace(
+          new RegExp(`(^|[^a-z0-9_])color[\s_-]*${slotNum}(?=$|[^a-z0-9_])`, 'gi'),
+          (_, prefix) => `${prefix}${inlineSwatch(hex)}`
+        );
+      };
+      html = replaceColorSlot(html, 1, h1);
+      html = replaceColorSlot(html, 2, h2);
       return html;
     }
 
@@ -1419,7 +1503,6 @@
     async function findModalCarouselImages(mainUrl) {
       const main = getImageUrl(mainUrl);
       if (!main) return [];
-      // Solo buscamos imágenes adicionales (Nombre2, Nombre3...) en GitHub Raw
       if (!parseGitHubRawUrl(main)) return [main];
 
       const fileMatch = main.match(/^(.*\/)([^/?#]+?)(\.[^./?#]+)([?#].*)?$/);
@@ -1427,7 +1510,6 @@
 
       const [, dir, rawBaseName, ext, query = ''] = fileMatch;
       const decodedBase = decodeURIComponent(rawBaseName);
-      // Estructura exacta: Nombre, Nombre2, Nombre3...
       const baseName = decodedBase.replace(/\d+$/, '');
       const normalizeUrlKey = u => {
         try {
@@ -1444,11 +1526,8 @@
         const img = new Image();
         img.referrerPolicy = 'no-referrer';
         img.onload = () => {
-          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-            resolve(url);
-          } else {
-            resolve(null);
-          }
+          if (img.naturalWidth > 0 && img.naturalHeight > 0) resolve(url);
+          else resolve(null);
         };
         img.onerror = () => resolve(null);
         img.src = url;
@@ -1485,7 +1564,7 @@
         return `repeating-conic-gradient(${c1} 0% 25%, ${c2} 0% 50%) 0 0 / 16px 16px`;
       }
       if (/mitad|bicolor/.test(d)) {
-        return `linear-gradient(90deg, ${c1} 0% 50%, ${c2} 50% 100%)`;
+        return `linear-gradient(90deg, ${c1} 0%, ${c1} 35%, ${c2} 65%, ${c2} 100%)`;
       }
       if (/vertical|rayas|franjas/.test(d)) {
         return `repeating-linear-gradient(90deg, ${c1} 0 12px, ${c2} 12px 24px)`;
@@ -1497,13 +1576,6 @@
         return `repeating-linear-gradient(-45deg, ${c1} 0 14px, ${c2} 14px 28px)`;
       }
       return `linear-gradient(135deg, ${c1}, ${c2})`;
-    }
-
-    function setStatus(mode, text) {
-      const dot = document.getElementById('statusDot');
-      const statusText = document.getElementById('statusText');
-      if (dot) dot.className = `status-dot ${mode}`;
-      if (statusText) statusText.textContent = text;
     }
 
     function saveCache(items) {
@@ -1527,12 +1599,13 @@
       const cached = loadCache();
       if (cached && !force && (Date.now() - cached.savedAt < CACHE_TTL_MS)) {
         DATA = cached.items;
-        setStatus('live', `Caché local · ${DATA.length} piezas`);
         initAfterData();
         return;
       }
 
-      setStatus('', 'Sincronizando archivo con Google Sheets...');
+      document.getElementById('skeletonLoader').style.display = 'grid';
+      document.getElementById('stateBox').style.display = 'none';
+
       try {
         const range = encodeURIComponent("'Camisetas'!A:AA");
         const valuesUrl = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${range}?key=${API_KEY}`;
@@ -1569,7 +1642,7 @@
           if (!row[COLS.temporada] && !row[COLS.equipo]) return null;
           const fmtRow = formatRows[idx + 1]?.values || [];
           const colors = {};
-          ['pais', 'tipo', 'edicion', 'marca', 'autenticidad', 'deporte'].forEach(col => {
+          ['pais', 'tipo', 'edicion', 'marca', 'autenticidad', 'deporte', 'color1', 'color2'].forEach(col => {
             const bg = fmtRow[COLS[col]]?.effectiveFormat?.backgroundColor;
             const hex = rgbToHex(bg);
             if (hex) colors[col] = { bg: hex, text: getTextColor(hex) };
@@ -1586,8 +1659,8 @@
             tipo: row[COLS.tipo] || '',
             edicion: row[COLS.edicion] || '',
             marca: row[COLS.marca] || '',
-            color1: row[COLS.color1] || '',
-            color2: row[COLS.color2] || '',
+            color1: colors.color1?.bg || row[COLS.color1] || '',
+            color2: colors.color2?.bg || row[COLS.color2] || '',
             numero: row[COLS.numero] || '',
             nombre: row[COLS.nombre] || '',
             autenticidad: row[COLS.autenticidad] || '',
@@ -1600,16 +1673,13 @@
         }).filter(Boolean);
 
         saveCache(DATA);
-        setStatus('live', `En vivo · ${DATA.length} piezas`);
         initAfterData();
       } catch (err) {
         if (cached?.items?.length) {
           DATA = cached.items;
-          setStatus('fallback', `Sin red · Mostrando copia guardada (${DATA.length})`);
           initAfterData();
         } else {
           DATA = FALLBACK_ITEMS;
-          setStatus('fallback', 'Sin conexión · Muestra local');
           initAfterData();
         }
       }
@@ -1621,10 +1691,12 @@
     }
 
     function initAfterData() {
+      document.getElementById('skeletonLoader').style.display = 'none';
       document.getElementById('stateBox').style.display = 'none';
       renderTimeline();
       renderSports();
       populateFilters();
+      renderColorFilters();
       render();
       openFromUrl();
     }
@@ -1662,6 +1734,50 @@
       });
     }
 
+    function getSlotHex(d, slot) {
+      const val = resolveItemColor(d, slot);
+      if (!val && !d[slot]) return '';
+      return colorHex(val || d[slot]).toUpperCase();
+    }
+
+    function renderColorRow(barId, label, slot, activeHex, onSelect) {
+      const bar = document.getElementById(barId);
+      if (!bar) return;
+      const hexSet = new Set();
+      DATA.forEach(d => {
+        const hex = getSlotHex(d, slot);
+        if (hex) hexSet.add(hex);
+      });
+      const colors = [...hexSet];
+      if (!colors.length) {
+        bar.innerHTML = '';
+        return;
+      }
+      bar.innerHTML = `<span class="color-filter-label">${escapeHtml(label)}</span>` +
+        colors.map(hex => `<button type="button" class="color-filter-dot ${activeHex === hex ? 'active' : ''}" data-color="${escapeHtml(hex)}" style="background:${escapeHtml(hex)};" title="${escapeHtml(label)}: ${escapeHtml(hex)}" aria-label="Filtrar por ${escapeHtml(label)} ${escapeHtml(hex)}"></button>`).join('');
+
+      bar.querySelectorAll('.color-filter-dot').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const hex = btn.dataset.color;
+          onSelect(activeHex === hex ? '' : hex);
+          renderColorFilters();
+          updateFilterCount();
+          render();
+        });
+      });
+    }
+
+    function renderColorFilters() {
+      renderColorRow('color1FilterBar', 'Color principal', 'color1', activeColor1, hex => { activeColor1 = hex; });
+      renderColorRow('color2FilterBar', 'Color secundario', 'color2', activeColor2, hex => { activeColor2 = hex; });
+    }
+
+    function updateFilterCount() {
+      const colorCount = (activeColor1 ? 1 : 0) + (activeColor2 ? 1 : 0);
+      const count = FILTER_DEFS.filter(f => document.getElementById(`filter-${f.key}`)?.value).length + colorCount;
+      document.getElementById('filterCount').textContent = count ? `(${count})` : '';
+    }
+
     function populateFilters() {
       const group = document.getElementById('filterGroup');
       const prev = {};
@@ -1686,8 +1802,7 @@
         });
       });
 
-      const count = FILTER_DEFS.filter(f => document.getElementById(`filter-${f.key}`)?.value).length;
-      document.getElementById('filterCount').textContent = count ? `(${count})` : '';
+      updateFilterCount();
     }
 
     function getFiltered() {
@@ -1700,6 +1815,14 @@
       const list = DATA.filter(d => {
         if (activeSport && d.deporte !== activeSport) return false;
         if (activeDecade && getDecade(d.temporada) !== activeDecade) return false;
+        if (activeColor1) {
+          const c1 = getSlotHex(d, 'color1');
+          if (c1 !== activeColor1) return false;
+        }
+        if (activeColor2) {
+          const c2 = getSlotHex(d, 'color2');
+          if (c2 !== activeColor2) return false;
+        }
         for (const f of FILTER_DEFS) {
           if (selected[f.key] && d[f.key] !== selected[f.key]) return false;
         }
@@ -1743,6 +1866,8 @@
       const chips = [];
       if (activeDecade) chips.push({ label: `Década: ${activeDecade}`, clear: () => { activeDecade = ''; renderTimeline(); } });
       if (activeSport) chips.push({ label: `Deporte: ${activeSport}`, clear: () => { activeSport = ''; renderSports(); populateFilters(); } });
+      if (activeColor1) chips.push({ label: `Color principal: ${activeColor1}`, clear: () => { activeColor1 = ''; renderColorFilters(); updateFilterCount(); } });
+      if (activeColor2) chips.push({ label: `Color secundario: ${activeColor2}`, clear: () => { activeColor2 = ''; renderColorFilters(); updateFilterCount(); } });
       FILTER_DEFS.forEach(f => {
         const el = document.getElementById(`filter-${f.key}`);
         if (el?.value) {
@@ -1772,6 +1897,8 @@
       document.getElementById('clearAllChips')?.addEventListener('click', () => {
         activeDecade = '';
         activeSport = '';
+        activeColor1 = '';
+        activeColor2 = '';
         document.getElementById('search').value = '';
         FILTER_DEFS.forEach(f => {
           const el = document.getElementById(`filter-${f.key}`);
@@ -1779,6 +1906,7 @@
         });
         renderTimeline();
         renderSports();
+        renderColorFilters();
         populateFilters();
         render();
       });
@@ -1811,7 +1939,6 @@
       };
     }
 
-    // Recorta automáticamente los márgenes transparentes de cada camiseta para que todas tengan el mismo alto visual
     function autoCropImage(img) {
       if (img.dataset.cropped) return;
       img.dataset.cropped = '1';
@@ -1845,7 +1972,6 @@
 
         const cropW = right - left + 1;
         const cropH = bottom - top + 1;
-        // Solo recortamos si hay un margen apreciable (> 2%)
         if (cropW >= w * 0.96 && cropH >= h * 0.96) return;
 
         const out = document.createElement('canvas');
@@ -1853,29 +1979,27 @@
         out.height = cropH;
         out.getContext('2d').drawImage(img, left, top, cropW, cropH, 0, 0, cropW, cropH);
         img.src = out.toDataURL('image/png');
-      } catch (_) {
-        // Si la imagen no permite lectura CORS, se mantiene sin recortar
-      }
+      } catch (_) {}
     }
 
     function cardMarkup(rawItem, idx) {
       const d = sanitizeItem(rawItem, idx);
-      const swatch = colorHex(d.color1 || d.colors?.marca?.bg || '#1f7a5c');
-      const swatch2 = d.color2 ? colorHex(d.color2) : swatch;
-      const borderBg = buildCardBorderGradient(d.color1, d.color2, d.detalleCamiseta);
+      const c1 = resolveItemColor(d, 'color1');
+      const c2 = d.color2 ? resolveItemColor(d, 'color2') : c1;
+      const borderBg = buildCardBorderGradient(c1, c2, d.detalleCamiseta);
       const imgUrl = getImageUrl(d.url);
       const num = cleanJerseyText(d.numero);
       const name = cleanJerseyText(d.nombre);
       const hasPlayerMeta = Boolean(num || name);
 
-      return `<article class="card" style="--swatch:${escapeHtml(swatch)};--swatch2:${escapeHtml(swatch2)};--card-border-bg:${borderBg};" data-idx="${idx}">
+      return `<article class="card" style="--swatch:${escapeHtml(c1)};--swatch2:${escapeHtml(c2)};--card-border-bg:${borderBg};" data-idx="${idx}">
         <div class="card-media" data-main-url="${escapeHtml(imgUrl)}">
           <span class="card-index">${escapeHtml(d.temporada || 'S/F')}</span>
           ${num ? `<span class="card-number-badge">#${escapeHtml(num)}</span>` : ''}
           ${imgUrl
             ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(d.equipo || d.club || 'Camiseta')}" loading="lazy" referrerpolicy="no-referrer" onload="autoCropImage(this)" onerror="this.dataset.failed='1';this.style.display='none';this.nextElementSibling.style.display='flex';this.parentElement.querySelectorAll('.card-carousel-arrow,.card-carousel-dots').forEach(el=>el.remove());">
-               <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${jerseySVG(d.color1, d.color2, num, d.deporte, d.detalleCamiseta, name)}</div>`
-            : `<div style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">${jerseySVG(d.color1, d.color2, num, d.deporte, d.detalleCamiseta, name)}</div>`
+               <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${jerseySVG(c1, c2, num, d.deporte, d.detalleCamiseta, name)}</div>`
+            : `<div style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">${jerseySVG(c1, c2, num, d.deporte, d.detalleCamiseta, name)}</div>`
           }
         </div>
         <div class="card-body">
@@ -1930,7 +2054,6 @@
       const mainUrl = media?.dataset.mainUrl;
       if (!media || !img || !mainUrl) return;
       if (media.querySelector('.card-carousel-dots')) return;
-      // Si la imagen principal ha fallado (se está viendo el SVG), no montamos carrusel
       if (img.dataset.failed === '1' || img.style.display === 'none' || (img.complete && img.naturalWidth === 0)) return;
 
       const urls = await findModalCarouselImages(mainUrl);
@@ -2052,9 +2175,7 @@
         if (camId) url.searchParams.set('cam', camId);
         else url.searchParams.delete('cam');
         window.history.replaceState({}, '', url);
-      } catch (_) {
-        // Ignorado en entornos sandboxed (p. ej. blob: / iframes restringidos)
-      }
+      } catch (_) {}
     }
 
     async function openModalByIndex(idx, updateUrl = true) {
@@ -2073,6 +2194,8 @@
       const imgUrl = getImageUrl(d.url);
       const num = cleanJerseyText(d.numero);
       const name = cleanJerseyText(d.nombre);
+      const c1 = resolveItemColor(d, 'color1');
+      const c2 = d.color2 ? resolveItemColor(d, 'color2') : '';
 
       document.getElementById('modalBody').innerHTML = `
         <div class="modal-grid">
@@ -2081,7 +2204,7 @@
               ? `<div class="modal-carousel" id="modalCarousel">
                    <img class="modal-carousel-image" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(d.equipo || d.club || 'Camiseta')}" referrerpolicy="no-referrer">
                  </div>`
-              : `<div style="width:82%;">${jerseySVG(d.color1, d.color2, num, d.deporte, d.detalleCamiseta, name)}</div>`
+              : `<div style="width:82%;">${jerseySVG(c1, c2 || c1, num, d.deporte, d.detalleCamiseta, name)}</div>`
             }
           </div>
           <div class="modal-info">
@@ -2096,15 +2219,15 @@
               <div><span class="spec-label">Tipo</span><span class="spec-val">${escapeHtml(d.tipo || '—')}</span></div>
               <div><span class="spec-label">Edición</span><span class="spec-val">${escapeHtml(d.edicion || '—')}</span></div>
               <div><span class="spec-label">Autenticidad</span><span class="spec-val">${escapeHtml(d.autenticidad || '—')}</span></div>
-              <div><span class="spec-label">Colores</span>${renderColorSwatches(d.color1, d.color2)}</div>
-              <div style="grid-column: 1 / -1;"><span class="spec-label">Corte / Patrón</span><span class="spec-val">${describePattern(d.detalleCamiseta, d.deporte, d.color1, d.color2)}</span></div>
+              <div><span class="spec-label">Colores</span>${renderColorSwatches(c1, c2)}</div>
+              <div style="grid-column: 1 / -1;"><span class="spec-label">Corte / Patrón</span><span class="spec-val">${describePattern(d.detalleCamiseta, d.deporte, c1, c2)}</span></div>
             </div>
             ${d.notas ? `<div class="modal-notes">${escapeHtml(d.notas)}</div>` : ''}
           </div>
         </div>
       `;
 
-      const fallbackSvgHtml = `<div style="width:82%;">${jerseySVG(d.color1, d.color2, num, d.deporte, d.detalleCamiseta, name)}</div>`;
+      const fallbackSvgHtml = `<div style="width:82%;">${jerseySVG(c1, c2 || c1, num, d.deporte, d.detalleCamiseta, name)}</div>`;
       const mediaBox = document.getElementById('modalMedia');
       let mainImgFailed = false;
       if (mediaBox && imgUrl) {
@@ -2136,42 +2259,53 @@
           if (img.complete && img.naturalWidth === 0) return;
 
           let cur = 0;
-            const prevBtn = document.createElement('button');
-            prevBtn.type = 'button';
-            prevBtn.className = 'carousel-arrow prev';
-            prevBtn.setAttribute('aria-label', 'Imagen anterior');
-            prevBtn.textContent = '‹';
+          const prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'carousel-arrow prev';
+          prevBtn.setAttribute('aria-label', 'Imagen anterior');
+          prevBtn.textContent = '‹';
 
-            const nextBtn = document.createElement('button');
-            nextBtn.type = 'button';
-            nextBtn.className = 'carousel-arrow next';
-            nextBtn.setAttribute('aria-label', 'Imagen siguiente');
-            nextBtn.textContent = '›';
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'carousel-arrow next';
+          nextBtn.setAttribute('aria-label', 'Imagen siguiente');
+          nextBtn.textContent = '›';
 
-            const dots = document.createElement('div');
-            dots.className = 'carousel-dots';
-            const dotEls = urls.map((_, i) => {
-              const b = document.createElement('button');
-              b.type = 'button';
-              b.className = `carousel-dot ${i === 0 ? 'active' : ''}`;
-              b.setAttribute('aria-label', `Imagen ${i + 1}`);
-              b.addEventListener('click', e => { e.stopPropagation(); go(i); });
-              dots.appendChild(b);
-              return b;
-            });
+          const dots = document.createElement('div');
+          dots.className = 'carousel-dots';
+          const dotEls = urls.map((_, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `carousel-dot ${i === 0 ? 'active' : ''}`;
+            b.setAttribute('aria-label', `Imagen ${i + 1}`);
+            b.addEventListener('click', e => { e.stopPropagation(); go(i); });
+            dots.appendChild(b);
+            return b;
+          });
 
-            const go = i => {
-              cur = (i + urls.length) % urls.length;
-              img.src = urls[cur];
-              dotEls.forEach((b, j) => b.classList.toggle('active', j === cur));
-            };
+          const go = i => {
+            cur = (i + urls.length) % urls.length;
+            img.src = urls[cur];
+            dotEls.forEach((b, j) => b.classList.toggle('active', j === cur));
+          };
 
-            prevBtn.addEventListener('click', e => { e.stopPropagation(); go(cur - 1); });
-            nextBtn.addEventListener('click', e => { e.stopPropagation(); go(cur + 1); });
-            carousel.append(prevBtn, nextBtn, dots);
-        } catch (_) {
-          // Si falla la carga secundaria de GitHub, mantenemos la imagen principal o el SVG.
-        }
+          prevBtn.addEventListener('click', e => { e.stopPropagation(); go(cur - 1); });
+          nextBtn.addEventListener('click', e => { e.stopPropagation(); go(cur + 1); });
+
+          // Soporte swipe táctil en móvil
+          let touchStartX = 0;
+          carousel.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0]?.screenX || 0;
+          }, { passive: true });
+          carousel.addEventListener('touchend', e => {
+            const deltaX = (e.changedTouches[0]?.screenX || 0) - touchStartX;
+            if (Math.abs(deltaX) > 40) {
+              go(deltaX < 0 ? cur + 1 : cur - 1);
+            }
+          }, { passive: true });
+
+          carousel.append(prevBtn, nextBtn, dots);
+        } catch (_) {}
       }
     }
 
@@ -2189,12 +2323,17 @@
       if (idx >= 0) openModalByIndex(idx, false);
     }
 
-    document.getElementById('btnSync')?.addEventListener('click', () => fetchData(true));
     document.getElementById('search').addEventListener('input', render);
     document.getElementById('sortSelect').addEventListener('change', render);
     document.getElementById('groupByDecade').addEventListener('change', e => {
       groupByDecade = e.target.checked;
       render();
+    });
+
+    document.getElementById('btnRandom').addEventListener('click', () => {
+      if (!VISIBLE_ITEMS.length) return;
+      const rndIdx = Math.floor(Math.random() * VISIBLE_ITEMS.length);
+      openModalByIndex(rndIdx);
     });
 
     document.getElementById('filterToggle').addEventListener('click', () => {
@@ -2223,18 +2362,31 @@
       if (currentModalIndex < VISIBLE_ITEMS.length - 1) openModalByIndex(currentModalIndex + 1);
     });
 
-    document.getElementById('modalCopyLink').addEventListener('click', () => {
+    document.getElementById('modalCopyLink').addEventListener('click', async () => {
       const d = VISIBLE_ITEMS[currentModalIndex];
       if (!d) return;
       const url = new URL(window.location.href);
       url.searchParams.set('cam', d.camId);
       const text = url.toString();
-      const input = document.createElement('input');
-      input.value = text;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const input = document.createElement('input');
+          input.value = text;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+        }
+      } catch (_) {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
       const btn = document.getElementById('modalCopyLink');
       const prev = btn.textContent;
       btn.textContent = 'Copiado ✓';
@@ -2248,6 +2400,12 @@
     document.addEventListener('keydown', e => {
       const lb = document.getElementById('lightbox');
       const modalOpen = document.getElementById('modalOverlay').classList.contains('open');
+      const tag = document.activeElement?.tagName;
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !modalOpen) {
+        e.preventDefault();
+        document.getElementById('search').focus();
+        return;
+      }
       if (e.key === 'Escape') {
         if (lb.classList.contains('open')) lb.classList.remove('open');
         else if (modalOpen) closeModal();
