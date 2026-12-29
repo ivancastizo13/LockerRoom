@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>El Vestuario de Castizo — Archivo &amp; Colección</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0e1110;
+      --bg-surface: #151918;
+      --bg-elevated: #1c2220;
+      --bg-paper: #f4f1ea;
+      --ink-paper: #111513;
+      --line: rgba(244, 241, 234, 0.12);
+      --line-strong: rgba(244, 241, 234, 0.24);
+      --text-main: #f4f1ea;
+      --text-soft: #b9b5ab;
+      --text-muted: #7c7972;
+      --pitch: #1f7a5c;
+      --pitch-bright: #2ea37c;
+      --amber: #d99b26;
+      --amber-soft: rgba(217, 155, 38, 0.16);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --max-w: 1440px;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Outfit', system-ui, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-canvas);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      background:
+        linear-gradient(to bottom, rgba(46, 111, 78, 0.08), transparent 280px),
+        repeating-linear-gradient(
+          90deg,
+          rgba(244, 241, 234, 0.018) 0px,
+          rgba(244, 241, 234, 0.018) 1px,
+          transparent 1px,
+          transparent 120px
+        ),
+        var(--bg-canvas);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Cabecera editorial de archivo */
+    .masthead {
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+    }
+
+    .ghost-btn {
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .masthead-main {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 32px;
+      align-items: end;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 40px 28px 32px;
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 3px 8px;
+      border-left: 3px solid var(--amber);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(46px, 7.2vw, 92px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    h1 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: -0.01em;
+      color: var(--bg-paper);
+    }
+
+    .lead {
+      margin: 14px 0 0;
+      max-width: 58ch;
+      color: var(--text-soft);
+      font-size: 15px;
+    }
+
+    .ledger-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+    }
+
+    .ledger-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
+    }
+
+    .ledger-cell:last-child {
+      border-right: 0;
+    }
+
+    .ledger-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text-main);
+    }
+
+    .ledger-lbl {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Línea temporal / décadas */
+    .timeline-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 28px 18px;
+      scrollbar-width: none;
+    }
+
+    .timeline-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .timeline-label {
+      flex: 0 0 auto;
+      margin-right: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .decade-btn {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .decade-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--text-main);
+    }
+
+    .decade-btn.active {
+      border-color: var(--amber);
+      background: var(--amber);
+      color: var(--ink-paper);
+      font-weight: 600;
+    }
+
+    /* Barra de controles sticky */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--line);
+      background: rgba(14, 17, 16, 0.94);
+      backdrop-filter: blur(10px);
+    }
+
+    .controls-inner {
+      display: grid;
+      grid-template-columns: auto minmax(210px, 1fr) auto auto;
+      gap: 10px;
+      align-items: center;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 28px;
+    }
+
+    .sports-strip {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .sports-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sport-btn {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .sport-btn.active {
+      border-color: var(--pitch-bright);
+      background: var(--pitch);
+      color: var(--bg-paper);
+    }
+
+    .search-input,
+    .select-control {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input {
+      width: 100%;
+    }
+
+    .search-input:focus,
+    .select-control:focus {
+      border-color: var(--amber);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .view-btn {
+      padding: 7px 12px;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+
+    .view-btn.active {
+      background: var(--bg-paper);
+      color: var(--ink-paper);
+      font-weight: 600;
+    }
+
+    .drawer-filters {
+      display: none;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px 14px;
+    }
+
+    .drawer-filters.open {
+      display: block;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Filtro por color principal y secundario */
+    .color-filters-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .color-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-filter-label {
+      min-width: 128px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .color-filter-dot {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .color-filter-dot:hover {
+      transform: scale(1.15);
+      border-color: var(--text-main);
+    }
+
+    .color-filter-dot.active {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--amber);
+      transform: scale(1.1);
+    }
+
+    .active-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px 10px;
+    }
+
+    .active-chips:empty {
+      display: none;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border: 1px solid rgba(212, 155, 53, 0.45);
+      border-radius: 999px;
+      background: var(--amber-soft);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--amber);
+      cursor: pointer;
+    }
+
+    /* Sub-barra editorial */
+    .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: var(--max-w);
+      margin: 22px auto 14px;
+      padding: 0 28px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .group-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-soft);
+    }
+
+    /* Contenido principal */
+    .content {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px 80px;
+    }
+
+    .state-box {
+      padding: 64px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    /* Skeleton loader */
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .skeleton-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .skeleton-media {
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+
+    .skeleton-body {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skeleton-line {
+      height: 12px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.06);
+      animation: shimmer 1.4s infinite linear;
+      background-size: 200% 100%;
+    }
+
+    .skeleton-line.short { width: 45%; }
+    .skeleton-line.title { height: 22px; width: 78%; }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .group-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .group-heading:first-child {
+      margin-top: 0;
+    }
+
+    .group-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .group-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--amber);
+    }
+
+    /* Galería tipo vitrina / ficha de archivo */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      --swatch: var(--pitch-bright);
+      --swatch2: var(--amber);
+      --card-border-bg: linear-gradient(135deg, var(--swatch), var(--swatch2));
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      background:
+        linear-gradient(var(--bg-surface), var(--bg-surface)) padding-box,
+        var(--card-border-bg) border-box;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: rgba(14, 17, 16, 0.85);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .card:hover .card-carousel-arrow,
+    .card-carousel-arrow:focus-visible {
+      opacity: 1;
+    }
+
+    .card-carousel-arrow:hover {
+      background: rgba(217, 155, 38, 0.9);
+      color: var(--ink-paper);
+      border-color: var(--amber);
+    }
+
+    .card-carousel-arrow.prev { left: 8px; }
+    .card-carousel-arrow.next { right: 8px; }
+
+    .card-carousel-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      gap: 5px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: rgba(14, 17, 16, 0.65);
+    }
+
+    .card-carousel-dot {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(244, 241, 234, 0.35);
+      cursor: pointer;
+    }
+
+    .card-carousel-dot.active {
+      background: var(--amber);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--swatch) 18%, transparent), transparent 68%),
+        #101412;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+      transition: transform 0.25s ease;
+    }
+
+    .card-media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.04);
+    }
+
+    .card-index {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 2px 7px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(14, 17, 16, 0.85);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 15px 16px 16px;
+    }
+
+    .card-meta-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--amber);
+    }
+
+    .card-team {
+      margin: 4px 0 2px;
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+
+    .card-club {
+      min-height: 18px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .card-player {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--swatch);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-main);
+    }
+
+    .card-player-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-player-row + .card-player-row {
+      margin-top: 4px;
+    }
+
+    .card-player-key {
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 10px;
+    }
+
+    .card-number-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 2px 7px;
+      border: 1px solid rgba(217, 155, 38, 0.45);
+      border-radius: var(--radius-sm);
+      background: rgba(14, 17, 16, 0.88);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .tag {
+      padding: 3px 7px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    /* Tabla */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+
+    table {
+      width: 100%;
+      min-width: 920px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: left;
+      color: var(--text-soft);
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background: rgba(244, 241, 234, 0.04);
+    }
+
+    /* Análisis */
+    .ranks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .rank-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+
+    .rank-title {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+    }
+
+    .rank-row {
+      margin-bottom: 11px;
+    }
+
+    .rank-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .rank-bar {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .rank-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pitch-bright), var(--amber));
+    }
+
+    /* Modal navegable */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(6, 8, 7, 0.88);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      overflow: auto;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+
+    .modal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .modal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+    }
+
+    .modal-media {
+      position: relative;
+      height: 460px;
+      min-height: 460px;
+      max-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      overflow: hidden;
+      background: #101412;
+      border-right: 1px solid var(--line);
+      cursor: zoom-in;
+    }
+
+    .modal-carousel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+    }
+
+    .modal-carousel-image {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      user-select: none;
+    }
+
+    .modal-media svg {
+      width: 100%;
+      height: 100%;
+      max-width: 360px;
+      max-height: 360px;
+      display: block;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: rgba(14, 17, 16, 0.85);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .carousel-arrow.prev { left: 8px; }
+    .carousel-arrow.next { right: 8px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: rgba(244, 241, 234, 0.25);
+      cursor: pointer;
+    }
+
+    .carousel-dot.active {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .modal-info {
+      padding: 26px 28px;
+    }
+
+    .modal-season {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .modal-title {
+      margin: 4px 0 2px;
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .modal-sub {
+      color: var(--text-soft);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .spec-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .spec-val {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .color-swatches-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .color-swatch-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .color-swatch-chip {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Modificador solo para los chips inline de Corte / Patrón (sin tocar el apartado "Colores") */
+    .color-swatch-chip--inline {
+      width: 14px;
+      height: 14px;
+      vertical-align: -2px;
+      margin: 0 3px;
+    }
+
+    .modal-notes {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-left: 3px solid var(--amber);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.95);
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 94vh;
+      object-fit: contain;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 28px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 960px) {
+      .masthead-main,
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-media {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        height: 320px;
+        min-height: 320px;
+        max-height: 320px;
+      }
+
+      .controls-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .filters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead-main,
+      .controls-inner,
+      .subbar,
+      .content,
+      .timeline-bar {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .ledger-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery,
+      .skeleton-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card-team {
+        font-size: 20px;
+      }
+
+      .controls-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .filters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="masthead">
+    <div class="masthead-main">
+      <div>
+        <!-- <span class="kicker">@iCastizo</span> -->
+        <h1>El Vestuario de <em>Castizo</em></h1>
+        <p class="lead">
+          Registro visual de camisetas de fútbol, baloncesto y otras disciplinas. Ediciones de liga, copas europeas,
+          selecciones y piezas históricas catalogadas con su ficha técnica.
+        </p>
+      </div>
+      <div class="ledger-strip" id="stats"></div>
+    </div>
+
+    <nav class="timeline-bar" id="timelineBar" aria-label="Filtrar por década">
+      <span class="timeline-label">Décadas</span>
+    </nav>
+  </header>
+
+  <section class="controls" aria-label="Controles de archivo">
+    <div class="controls-inner">
+      <div class="sports-strip" id="sportsTabs"></div>
+      <input type="search" id="search" class="search-input" placeholder="Buscar equipo, club, dorsal, jugador, año... (atajo /)" autocomplete="off">
+      <select id="sortSelect" class="select-control" aria-label="Ordenar colección">
+        <option value="rawid-desc">Orden de archivo</option>
+        <option value="temporada-desc">Temporada: recientes</option>
+        <option value="temporada-asc">Temporada: antiguas</option>
+        <option value="equipo-asc">Equipo: A–Z</option>
+        <option value="equipo-desc">Equipo: Z–A</option>
+        <option value="numero-asc">Dorsal: menor a mayor</option>
+        <option value="numero-desc">Dorsal: mayor a menor</option>
+      </select>
+      <div class="toolbar-right">
+        <button type="button" class="ghost-btn" id="btnRandom" title="Abrir una camiseta al azar">Aleatoria</button>
+        <button type="button" class="ghost-btn" id="filterToggle" aria-expanded="false">
+          Filtros <span id="filterCount"></span>
+        </button>
+        <div class="view-switch" role="tablist">
+          <button type="button" class="view-btn active" data-view="grid">Galería</button>
+          <button type="button" class="view-btn" data-view="table">Tabla</button>
+          <button type="button" class="view-btn" data-view="totales">Análisis</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-filters" id="drawerFilters">
+      <div class="filters-grid" id="filterGroup"></div>
+      <div class="color-filters-wrap">
+        <div class="color-filter-bar" id="color1FilterBar"></div>
+        <div class="color-filter-bar" id="color2FilterBar"></div>
+      </div>
+    </div>
+    <div class="active-chips" id="activeChips"></div>
+  </section>
+
+  <div class="subbar">
+    <span id="resultsCount">Preparando catálogo...</span>
+    <label class="group-toggle">
+      <input type="checkbox" id="groupByDecade">
+      <span>Agrupar galería por década</span>
+    </label>
+  </div>
+
+  <main class="content">
+    <div class="state-box" id="stateBox" style="display:none;"></div>
+    <div class="skeleton-grid" id="skeletonLoader" aria-hidden="true">
+      <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line title"></div><div class="skeleton-line"></div></div></div>
+    </div>
+    <div id="galleryContainer"></div>
+
+    <div class="table-wrap" id="tableView" style="display:none;">
+      <table>
+        <thead>
+          <tr>
+            <th>Temporada</th>
+            <th>Equipo</th>
+            <th>Club</th>
+            <th>País</th>
+            <th>Tipo</th>
+            <th>Edición</th>
+            <th>Marca</th>
+            <th>Nº</th>
+            <th>Nombre</th>
+            <th>Autenticidad</th>
+            <th>Deporte</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="totalesView" style="display:none;">
+      <div class="ranks-grid" id="rankCards"></div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Ficha de camiseta">
+    <div class="modal-sheet">
+      <div class="modal-topbar">
+        <span id="modalRef">FICHA</span>
+        <div class="modal-nav-group">
+          <button type="button" class="ghost-btn" id="modalPrev" title="Anterior (←)">← Ant.</button>
+          <button type="button" class="ghost-btn" id="modalNext" title="Siguiente (→)">Sig. →</button>
+          <button type="button" class="ghost-btn" id="modalCopyLink">Copiar enlace</button>
+          <button type="button" class="ghost-btn" id="modalClose">Cerrar ✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-label="Vista ampliada">
+    <img id="lightboxImg" src="" alt="Ampliada">
+  </div>
+
+  <footer>
+    El Vestuario de Castizo · Archivo en vivo conectado a Google Sheets API v4 con caché local.
+  </footer>
+
+  <script>
+    const SHEET_ID = '1uQ-eSOSitZ_OJhMJYY0YUCsaH4-YbRFuUubQKzCWDsk';
+    const API_KEY = 'AIzaSyCiwQ8FodWyQbH0wxzFUDjhsC99vI58wfY';
+    const CACHE_KEY = 'icastizo_lockerroom_cache_v1';
+    const CACHE_TTL_MS = 1000 * 60 * 15;
+
+    const COLS = {
+      temporada: 0, equipo: 1, club: 2, pais: 3, tipo: 4, edicion: 5,
+      marca: 6, color1: 7, color2: 8, numero: 9, nombre: 10,
+      autenticidad: 11, deporte: 12, foto: 13, notas: 14, url: 15,
+      detalleCamiseta: 16, subida: 17, id: 18
+    };
+
+    const FILTER_DEFS = [
+      { key: 'pais', label: 'País' },
+      { key: 'tipo', label: 'Tipo' },
+      { key: 'edicion', label: 'Edición' },
+      { key: 'marca', label: 'Marca' },
+      { key: 'autenticidad', label: 'Autenticidad' }
+    ];
+
+    const FALLBACK_ITEMS = [
+      {
+        camId: 'CAM-1', rawId: 0, temporada: '1996/97', equipo: 'Real Betis Balompié',
+        club: 'Real Betis Balompié', pais: 'España', tipo: 'Local', edicion: 'Liga',
+        marca: 'Kappa', color1: 'Verde', color2: 'Blanco', numero: '10', nombre: 'FINIDI',
+        autenticidad: 'Original', deporte: 'Fútbol',
+        detalleCamiseta: 'Franjas verticales', url: '', notas: 'Ejemplo sin conexión.', colors: {}
+      },
+      {
+        camId: 'CAM-2', rawId: 1, temporada: '2026/27', equipo: 'Real Betis Balompié',
+        club: 'Real Betis Balompié', pais: 'España', tipo: 'Local', edicion: 'Champions League',
+        marca: 'Hummel', color1: 'Verde', color2: 'Blanco', numero: '22', nombre: 'ISCO',
+        autenticidad: 'Réplica Oficial', deporte: 'Fútbol',
+        detalleCamiseta: 'Franjas verticales', url: '', notas: 'Ejemplo sin conexión.', colors: {}
+      }
+    ];
+
+    let DATA = [];
+    let VISIBLE_ITEMS = [];
+    let currentModalIndex = -1;
+    let currentView = 'grid';
+    let activeSport = '';
+    let activeDecade = '';
+    let activeColor1 = '';
+    let activeColor2 = '';
+    let groupByDecade = false;
+
+    function normalizeText(v) {
+      return String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    }
+
+    function escapeHtml(v) {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function cleanJerseyText(v) {
+      const s = String(v ?? '').trim();
+      return (!s || /^[-–—]+$/.test(s)) ? '' : s;
+    }
+
+    function getDecade(season) {
+      const m = String(season || '').match(/(19|20)\d{2}/);
+      if (!m) return 'Sin fecha';
+      const year = parseInt(m[0], 10);
+      const dec = Math.floor(year / 10) * 10;
+      return `${dec}s`;
+    }
+
+    function parseYearNum(season) {
+      const m = String(season || '').match(/(19|20)\d{2}/);
+      return m ? parseInt(m[0], 10) : -1;
+    }
+
+    function rgbToHex(rgb) {
+      if (!rgb) return null;
+      const toHex = n => Math.round((n || 0) * 255).toString(16).padStart(2, '0');
+      return `#${toHex(rgb.red)}${toHex(rgb.green)}${toHex(rgb.blue)}`.toUpperCase();
+    }
+
+    function getTextColor(bgHex) {
+      if (!bgHex) return '#f4f1ea';
+      const hex = bgHex.replace('#', '');
+      const r = parseInt(hex.slice(0, 2), 16);
+      const g = parseInt(hex.slice(2, 4), 16);
+      const b = parseInt(hex.slice(4, 6), 16);
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.55 ? '#141715' : '#f4f1ea';
+    }
+
+    function colorHex(val) {
+      if (!val) return '#2e6f4e';
+      const s = String(val).trim();
+      if (/^#?[0-9a-f]{6}$/i.test(s)) return s.startsWith('#') ? s.toUpperCase() : `#${s.toUpperCase()}`;
+      const dict = {
+        blanco: '#f4f1ea', crema: '#ece5d3', negro: '#161817', verde: '#2e6f4e',
+        'verde oscuro': '#1d4d35', rojo: '#b83227', granate: '#6e1d27',
+        azul: '#24528a', 'azul marino': '#122640', celeste: '#6da6c9',
+        amarillo: '#d49b35', dorado: '#b6892e', naranja: '#c95c24',
+        morado: '#5c3b7a', rosa: '#b85378', gris: '#7a7d7a', marfil: '#FFFDD0'
+      };
+      return dict[normalizeText(s)] || '#2e6f4e';
+    }
+
+    function resolveItemColor(d, slot) {
+      return d.colors?.[slot]?.bg || colorHex(d[slot]);
+    }
+
+    function renderColorSwatches(c1, c2) {
+      const hexes = [c1, c2].filter(Boolean).map(colorHex);
+      if (!hexes.length) return '<span class="spec-val">—</span>';
+      return `<div class="color-swatches-row">${hexes.map(hex => `
+        <span class="color-swatch-box" title="${escapeHtml(hex)}" aria-label="Color">
+          <span class="color-swatch-chip" style="background:${escapeHtml(hex)};"></span>
+        </span>
+      `).join('')}</div>`;
+    }
+
+    function describePattern(detalle, deporte, color1 = '', color2 = '') {
+      const raw = String(detalle || '').trim();
+      const d = normalizeText(raw);
+      const isBasket = normalizeText(deporte) === 'baloncesto';
+      let text = raw && !/^[-–—]+$/.test(raw) ? raw : '';
+
+      if (!text) {
+        if (/cuadros|damero|checker/.test(d)) text = 'Cuadros / Damero';
+        else if (/mitad|bicolor/.test(d)) text = 'Mitad / Bicolor';
+        else if (/vertical|rayas|franjas/.test(d)) text = 'Franjas verticales';
+        else if (/horizontal|hoops/.test(d)) text = 'Franjas horizontales';
+        else if (/diagonal/.test(d)) text = 'Banda diagonal';
+        else text = isBasket ? 'Camiseta sin mangas' : 'Corte estándar (liso)';
+      }
+
+      const h1 = color1 ? colorHex(color1) : '';
+      const h2 = color2 ? colorHex(color2) : '';
+      const inlineSwatch = hex => `<span class="color-swatch-chip color-swatch-chip--inline" style="background:${escapeHtml(hex)};" title="${escapeHtml(hex)}" aria-label="Color"></span>`;
+
+      let html = escapeHtml(text);
+      const replaceColorSlot = (source, slotNum, hex) => {
+        if (!hex) return source;
+        return source.replace(
+          new RegExp(`(^|[^a-z0-9_])color[\s_-]*${slotNum}(?=$|[^a-z0-9_])`, 'gi'),
+          (_, prefix) => `${prefix}${inlineSwatch(hex)}`
+        );
+      };
+      html = replaceColorSlot(html, 1, h1);
+      html = replaceColorSlot(html, 2, h2);
+      return html;
+    }
+
+    function jerseySVG(c1, c2, num, deporte, detalle, nombre) {
+      const h1 = colorHex(c1);
+      const h2 = colorHex(c2);
+      const d = normalizeText(detalle);
+      const isBasket = normalizeText(deporte) === 'baloncesto';
+      const body = isBasket
+        ? 'M70 15 L75 40 L75 150 L125 150 L125 40 L130 15 L115 12 L100 25 L85 12 Z'
+        : 'M60 10 L20 40 L35 65 L55 52 L55 150 L145 150 L145 52 L165 65 L180 40 L140 10 L120 10 C120 20 110 26 100 26 C90 26 80 20 80 10 Z';
+      const clipId = `clip-${Math.random().toString(36).slice(2, 9)}`;
+      let pattern = '';
+      if (/vertical|rayas|franjas/.test(d)) {
+        for (let x = 35; x < 165; x += 28) {
+          pattern += `<rect x="${x}" y="8" width="14" height="145" fill="${h2}" opacity="0.85"/>`;
+        }
+      } else if (/horizontal|hoops/.test(d)) {
+        for (let y = 24; y < 145; y += 26) {
+          pattern += `<rect x="20" y="${y}" width="160" height="13" fill="${h2}" opacity="0.85"/>`;
+        }
+      } else if (/diagonal/.test(d)) {
+        pattern += `<path d="M-20 115 L170 -10 L185 18 L-5 145 Z" fill="${h2}" opacity="0.85"/>`;
+      }
+      const safeNum = cleanJerseyText(num);
+      const safeName = cleanJerseyText(nombre);
+      return `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Camiseta">
+        <defs><clipPath id="${clipId}"><path d="${body}"/></clipPath></defs>
+        <g clip-path="url(#${clipId})">
+          <rect x="0" y="0" width="200" height="160" fill="${h1}"/>
+          ${pattern}
+        </g>
+        <path d="${body}" fill="none" stroke="#f4f1ea" stroke-opacity="0.35" stroke-width="2.5"/>
+        ${safeName ? `<text x="100" y="76" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" text-anchor="middle" fill="#f4f1ea">${escapeHtml(safeName)}</text>` : ''}
+        ${safeNum ? `<text x="100" y="112" font-family="Barlow Condensed, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#f4f1ea">${escapeHtml(safeNum)}</text>` : ''}
+      </svg>`;
+    }
+
+    function getImageUrl(url) {
+      const raw = String(url || '').trim();
+      const match = raw.match(/\]\((https?:\/\/[^)]+)\)/);
+      return match ? match[1] : raw;
+    }
+
+    function parseGitHubRawUrl(url) {
+      try {
+        const parsed = new URL(getImageUrl(url));
+        if (parsed.hostname !== 'raw.githubusercontent.com') return null;
+        const parts = parsed.pathname.split('/').filter(Boolean);
+        if (parts[2] === 'refs' && parts[3] === 'heads' && parts.length >= 6) {
+          return { owner: parts[0], repo: parts[1], branch: parts[4], path: parts.slice(5).join('/') };
+        }
+        if (parts.length >= 4) {
+          return { owner: parts[0], repo: parts[1], branch: parts[2], path: parts.slice(3).join('/') };
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function findModalCarouselImages(mainUrl) {
+      const main = getImageUrl(mainUrl);
+      if (!main) return [];
+      if (!parseGitHubRawUrl(main)) return [main];
+
+      const fileMatch = main.match(/^(.*\/)([^/?#]+?)(\.[^./?#]+)([?#].*)?$/);
+      if (!fileMatch) return [main];
+
+      const [, dir, rawBaseName, ext, query = ''] = fileMatch;
+      const decodedBase = decodeURIComponent(rawBaseName);
+      const baseName = decodedBase.replace(/\d+$/, '');
+      const normalizeUrlKey = u => {
+        try {
+          const parsed = new URL(u);
+          return `${parsed.origin}${decodeURIComponent(parsed.pathname)}`.toLowerCase();
+        } catch (_) {
+          return String(u || '').toLowerCase();
+        }
+      };
+      const mainKey = normalizeUrlKey(main);
+      const seen = new Set([mainKey]);
+
+      const checkImage = url => new Promise(resolve => {
+        const img = new Image();
+        img.referrerPolicy = 'no-referrer';
+        img.onload = () => {
+          if (img.naturalWidth > 0 && img.naturalHeight > 0) resolve(url);
+          else resolve(null);
+        };
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+
+      const urls = [main];
+      const candidates = [];
+      for (let i = 2; i <= 6; i++) {
+        const candidate = `${dir}${encodeURIComponent(baseName + i)}${ext}${query}`;
+        if (!seen.has(normalizeUrlKey(candidate))) {
+          candidates.push(candidate);
+        }
+      }
+
+      const results = await Promise.all(candidates.map(checkImage));
+      results.forEach(found => {
+        if (!found) return;
+        const key = normalizeUrlKey(found);
+        if (!seen.has(key)) {
+          seen.add(key);
+          urls.push(found);
+        }
+      });
+
+      return urls.length > 1 ? urls : [main];
+    }
+
+    function buildCardBorderGradient(color1, color2, detalle) {
+      const c1 = colorHex(color1 || '#1f7a5c');
+      const c2 = color2 ? colorHex(color2) : c1;
+      const d = normalizeText(detalle);
+
+      if (/cuadros|damero|checker/.test(d)) {
+        return `repeating-conic-gradient(${c1} 0% 25%, ${c2} 0% 50%) 0 0 / 16px 16px`;
+      }
+      if (/mitad|bicolor/.test(d)) {
+        return `linear-gradient(90deg, ${c1} 0%, ${c1} 35%, ${c2} 65%, ${c2} 100%)`;
+      }
+      if (/vertical|rayas|franjas/.test(d)) {
+        return `repeating-linear-gradient(90deg, ${c1} 0 12px, ${c2} 12px 24px)`;
+      }
+      if (/horizontal|hoops/.test(d)) {
+        return `repeating-linear-gradient(180deg, ${c1} 0 12px, ${c2} 12px 24px)`;
+      }
+      if (/diagonal/.test(d)) {
+        return `repeating-linear-gradient(-45deg, ${c1} 0 14px, ${c2} 14px 28px)`;
+      }
+      return `linear-gradient(135deg, ${c1}, ${c2})`;
+    }
+
+    function saveCache(items) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), items }));
+      } catch (_) {}
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed?.items) && parsed.items.length ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function fetchData(force = false) {
+      const cached = loadCache();
+      if (cached && !force && (Date.now() - cached.savedAt < CACHE_TTL_MS)) {
+        DATA = cached.items;
+        initAfterData();
+        return;
+      }
+
+      document.getElementById('skeletonLoader').style.display = 'grid';
+      document.getElementById('stateBox').style.display = 'none';
+
+      try {
+        const range = encodeURIComponent("'Camisetas'!A:AA");
+        const valuesUrl = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${range}?key=${API_KEY}`;
+        const valuesResp = await fetch(valuesUrl);
+        if (!valuesResp.ok) throw new Error(`Sheets ${valuesResp.status}`);
+        const valuesData = await valuesResp.json();
+        const rows = valuesData.values || [];
+        const headers = rows[0] || [];
+
+        const findCol = (aliases, fallback) => {
+          const norm = headers.map(h => normalizeText(h).replace(/[^a-z0-9]/g, ''));
+          for (const a of aliases) {
+            const idx = norm.indexOf(normalizeText(a).replace(/[^a-z0-9]/g, ''));
+            if (idx >= 0) return idx;
+          }
+          return fallback;
+        };
+
+        const detalleCol = findCol(['detallecamiseta', 'detalle camiseta'], COLS.detalleCamiseta);
+        const idCol = findCol(['id'], COLS.id);
+
+        let formatRows = [];
+        try {
+          const fields = encodeURIComponent('sheets(properties(title),data(rowData(values(effectiveFormat/backgroundColor))))');
+          const fmtResp = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?fields=${fields}&key=${API_KEY}`);
+          if (fmtResp.ok) {
+            const fmtJson = await fmtResp.json();
+            const sheet = fmtJson.sheets?.find(s => s.properties.title === 'Camisetas');
+            formatRows = sheet?.data?.[0]?.rowData || [];
+          }
+        } catch (_) {}
+
+        DATA = rows.slice(1).map((row, idx) => {
+          if (!row[COLS.temporada] && !row[COLS.equipo]) return null;
+          const fmtRow = formatRows[idx + 1]?.values || [];
+          const colors = {};
+          ['pais', 'tipo', 'edicion', 'marca', 'autenticidad', 'deporte', 'color1', 'color2'].forEach(col => {
+            const bg = fmtRow[COLS[col]]?.effectiveFormat?.backgroundColor;
+            const hex = rgbToHex(bg);
+            if (hex) colors[col] = { bg: hex, text: getTextColor(hex) };
+          });
+
+          const rawCamId = (idCol >= 0 ? row[idCol] : '') || `CAM-${idx + 1}`;
+          return {
+            camId: String(rawCamId).trim().toUpperCase(),
+            rawId: idx,
+            temporada: row[COLS.temporada] || '',
+            equipo: row[COLS.equipo] || '',
+            club: row[COLS.club] || '',
+            pais: row[COLS.pais] || '',
+            tipo: row[COLS.tipo] || '',
+            edicion: row[COLS.edicion] || '',
+            marca: row[COLS.marca] || '',
+            color1: colors.color1?.bg || row[COLS.color1] || '',
+            color2: colors.color2?.bg || row[COLS.color2] || '',
+            numero: row[COLS.numero] || '',
+            nombre: row[COLS.nombre] || '',
+            autenticidad: row[COLS.autenticidad] || '',
+            deporte: row[COLS.deporte] || '',
+            detalleCamiseta: detalleCol >= 0 ? (row[detalleCol] || '') : '',
+            url: row[COLS.url] || '',
+            notas: row[COLS.notas] || '',
+            colors
+          };
+        }).filter(Boolean);
+
+        saveCache(DATA);
+        initAfterData();
+      } catch (err) {
+        if (cached?.items?.length) {
+          DATA = cached.items;
+          initAfterData();
+        } else {
+          DATA = FALLBACK_ITEMS;
+          initAfterData();
+        }
+      }
+    }
+
+    function unique(items, key) {
+      return [...new Set(items.map(d => d[key]).filter(Boolean))]
+        .sort((a, b) => String(a).localeCompare(String(b), 'es', { sensitivity: 'base' }));
+    }
+
+    function initAfterData() {
+      document.getElementById('skeletonLoader').style.display = 'none';
+      document.getElementById('stateBox').style.display = 'none';
+      renderTimeline();
+      renderSports();
+      populateFilters();
+      renderColorFilters();
+      render();
+      openFromUrl();
+    }
+
+    function renderTimeline() {
+      const decades = [...new Set(DATA.map(d => getDecade(d.temporada)).filter(d => d !== 'Sin fecha'))]
+        .sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+      const bar = document.getElementById('timelineBar');
+      bar.innerHTML = `<span class="timeline-label">Décadas</span>
+        <button type="button" class="decade-btn ${!activeDecade ? 'active' : ''}" data-decade="">Todas</button>` +
+        decades.map(dec => `<button type="button" class="decade-btn ${activeDecade === dec ? 'active' : ''}" data-decade="${dec}">${dec}</button>`).join('');
+
+      bar.querySelectorAll('.decade-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDecade = btn.dataset.decade;
+          renderTimeline();
+          render();
+        });
+      });
+    }
+
+    function renderSports() {
+      const sports = unique(DATA, 'deporte');
+      const wrap = document.getElementById('sportsTabs');
+      wrap.innerHTML = `<button type="button" class="sport-btn ${!activeSport ? 'active' : ''}" data-sport="">Todos</button>` +
+        sports.map(s => `<button type="button" class="sport-btn ${activeSport === s ? 'active' : ''}" data-sport="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('');
+
+      wrap.querySelectorAll('.sport-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSport = btn.dataset.sport;
+          renderSports();
+          populateFilters();
+          render();
+        });
+      });
+    }
+
+    function getSlotHex(d, slot) {
+      const val = resolveItemColor(d, slot);
+      if (!val && !d[slot]) return '';
+      return colorHex(val || d[slot]).toUpperCase();
+    }
+
+    function renderColorRow(barId, label, slot, activeHex, onSelect) {
+      const bar = document.getElementById(barId);
+      if (!bar) return;
+      const hexSet = new Set();
+      DATA.forEach(d => {
+        const hex = getSlotHex(d, slot);
+        if (hex) hexSet.add(hex);
+      });
+      const colors = [...hexSet];
+      if (!colors.length) {
+        bar.innerHTML = '';
+        return;
+      }
+      bar.innerHTML = `<span class="color-filter-label">${escapeHtml(label)}</span>` +
+        colors.map(hex => `<button type="button" class="color-filter-dot ${activeHex === hex ? 'active' : ''}" data-color="${escapeHtml(hex)}" style="background:${escapeHtml(hex)};" title="${escapeHtml(label)}: ${escapeHtml(hex)}" aria-label="Filtrar por ${escapeHtml(label)} ${escapeHtml(hex)}"></button>`).join('');
+
+      bar.querySelectorAll('.color-filter-dot').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const hex = btn.dataset.color;
+          onSelect(activeHex === hex ? '' : hex);
+          renderColorFilters();
+          updateFilterCount();
+          render();
+        });
+      });
+    }
+
+    function renderColorFilters() {
+      renderColorRow('color1FilterBar', 'Color principal', 'color1', activeColor1, hex => { activeColor1 = hex; });
+      renderColorRow('color2FilterBar', 'Color secundario', 'color2', activeColor2, hex => { activeColor2 = hex; });
+    }
+
+    function updateFilterCount() {
+      const colorCount = (activeColor1 ? 1 : 0) + (activeColor2 ? 1 : 0);
+      const count = FILTER_DEFS.filter(f => document.getElementById(`filter-${f.key}`)?.value).length + colorCount;
+      document.getElementById('filterCount').textContent = count ? `(${count})` : '';
+    }
+
+    function populateFilters() {
+      const group = document.getElementById('filterGroup');
+      const prev = {};
+      FILTER_DEFS.forEach(f => {
+        prev[f.key] = document.getElementById(`filter-${f.key}`)?.value || '';
+      });
+
+      group.innerHTML = FILTER_DEFS.map(f => {
+        const source = DATA.filter(d => !activeSport || d.deporte === activeSport);
+        const vals = unique(source, f.key);
+        const sel = vals.includes(prev[f.key]) ? prev[f.key] : '';
+        return `<select id="filter-${f.key}" class="select-control" aria-label="${f.label}">
+          <option value="">${f.label}: todos</option>
+          ${vals.map(v => `<option value="${escapeHtml(v)}" ${v === sel ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('')}
+        </select>`;
+      }).join('');
+
+      FILTER_DEFS.forEach(f => {
+        document.getElementById(`filter-${f.key}`).addEventListener('change', () => {
+          populateFilters();
+          render();
+        });
+      });
+
+      updateFilterCount();
+    }
+
+    function getFiltered() {
+      const q = normalizeText(document.getElementById('search').value);
+      const selected = {};
+      FILTER_DEFS.forEach(f => {
+        selected[f.key] = document.getElementById(`filter-${f.key}`)?.value || '';
+      });
+
+      const list = DATA.filter(d => {
+        if (activeSport && d.deporte !== activeSport) return false;
+        if (activeDecade && getDecade(d.temporada) !== activeDecade) return false;
+        if (activeColor1) {
+          const c1 = getSlotHex(d, 'color1');
+          if (c1 !== activeColor1) return false;
+        }
+        if (activeColor2) {
+          const c2 = getSlotHex(d, 'color2');
+          if (c2 !== activeColor2) return false;
+        }
+        for (const f of FILTER_DEFS) {
+          if (selected[f.key] && d[f.key] !== selected[f.key]) return false;
+        }
+        if (q) {
+          const hay = normalizeText(`${d.temporada} ${d.equipo} ${d.club} ${d.nombre} ${d.numero} ${d.marca} ${d.edicion}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const sort = document.getElementById('sortSelect').value;
+      list.sort((a, b) => {
+        if (sort === 'rawid-desc') return b.rawId - a.rawId;
+        if (sort === 'temporada-desc') return parseYearNum(b.temporada) - parseYearNum(a.temporada) || b.rawId - a.rawId;
+        if (sort === 'temporada-asc') return parseYearNum(a.temporada) - parseYearNum(b.temporada) || a.rawId - b.rawId;
+        if (sort === 'equipo-asc') return a.equipo.localeCompare(b.equipo, 'es');
+        if (sort === 'equipo-desc') return b.equipo.localeCompare(a.equipo, 'es');
+        if (sort === 'numero-asc') return (parseInt(a.numero, 10) || 9999) - (parseInt(b.numero, 10) || 9999);
+        if (sort === 'numero-desc') return (parseInt(b.numero, 10) || -1) - (parseInt(a.numero, 10) || -1);
+        return 0;
+      });
+      return list;
+    }
+
+    function renderStats(items) {
+      const cells = [
+        { n: items.length, l: 'Piezas' },
+        { n: unique(items, 'equipo').length, l: 'Equipos' },
+        { n: unique(items, 'pais').length, l: 'Países' },
+        { n: unique(items, 'marca').length, l: 'Marcas' }
+      ];
+      document.getElementById('stats').innerHTML = cells.map(c => `
+        <div class="ledger-cell">
+          <span class="ledger-num">${c.n}</span>
+          <span class="ledger-lbl">${c.l}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderChips() {
+      const chips = [];
+      if (activeDecade) chips.push({ label: `Década: ${activeDecade}`, clear: () => { activeDecade = ''; renderTimeline(); } });
+      if (activeSport) chips.push({ label: `Deporte: ${activeSport}`, clear: () => { activeSport = ''; renderSports(); populateFilters(); } });
+      if (activeColor1) chips.push({ label: `Color principal: ${activeColor1}`, clear: () => { activeColor1 = ''; renderColorFilters(); updateFilterCount(); } });
+      if (activeColor2) chips.push({ label: `Color secundario: ${activeColor2}`, clear: () => { activeColor2 = ''; renderColorFilters(); updateFilterCount(); } });
+      FILTER_DEFS.forEach(f => {
+        const el = document.getElementById(`filter-${f.key}`);
+        if (el?.value) {
+          chips.push({
+            label: `${f.label}: ${el.value}`,
+            clear: () => { el.value = ''; populateFilters(); }
+          });
+        }
+      });
+
+      const bar = document.getElementById('activeChips');
+      if (!chips.length) {
+        bar.innerHTML = '';
+        return;
+      }
+
+      bar.innerHTML = chips.map((c, i) => `<button type="button" class="chip" data-chip="${i}">${escapeHtml(c.label)} ✕</button>`).join('') +
+        `<button type="button" class="ghost-btn" id="clearAllChips">Limpiar todo</button>`;
+
+      bar.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          chips[Number(btn.dataset.chip)]?.clear();
+          render();
+        });
+      });
+
+      document.getElementById('clearAllChips')?.addEventListener('click', () => {
+        activeDecade = '';
+        activeSport = '';
+        activeColor1 = '';
+        activeColor2 = '';
+        document.getElementById('search').value = '';
+        FILTER_DEFS.forEach(f => {
+          const el = document.getElementById(`filter-${f.key}`);
+          if (el) el.value = '';
+        });
+        renderTimeline();
+        renderSports();
+        renderColorFilters();
+        populateFilters();
+        render();
+      });
+    }
+
+    function sanitizeItem(raw, idx) {
+      const item = raw && typeof raw === 'object' ? raw : {};
+      const safeColors = item.colors && typeof item.colors === 'object' ? item.colors : {};
+      const rawCamId = String(item.camId || item.id || `CAM-${idx + 1}`).trim().toUpperCase();
+      return {
+        camId: rawCamId || `CAM-${idx + 1}`,
+        rawId: Number.isFinite(Number(item.rawId)) ? Number(item.rawId) : idx,
+        temporada: String(item.temporada ?? '').trim(),
+        equipo: String(item.equipo ?? '').trim(),
+        club: String(item.club ?? '').trim(),
+        pais: String(item.pais ?? '').trim(),
+        tipo: String(item.tipo ?? '').trim(),
+        edicion: String(item.edicion ?? '').trim(),
+        marca: String(item.marca ?? '').trim(),
+        color1: String(item.color1 ?? '').trim(),
+        color2: String(item.color2 ?? '').trim(),
+        numero: String(item.numero ?? '').trim(),
+        nombre: String(item.nombre ?? '').trim(),
+        autenticidad: String(item.autenticidad ?? '').trim(),
+        deporte: String(item.deporte ?? '').trim(),
+        detalleCamiseta: String(item.detalleCamiseta ?? '').trim(),
+        url: String(item.url ?? '').trim(),
+        notas: String(item.notas ?? '').trim(),
+        colors: safeColors
+      };
+    }
+
+    function autoCropImage(img) {
+      if (img.dataset.cropped) return;
+      img.dataset.cropped = '1';
+      try {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        if (!w || !h) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0);
+
+        const { data } = ctx.getImageData(0, 0, w, h);
+        let top = h, bottom = 0, left = w, right = 0;
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const alpha = data[(y * w + x) * 4 + 3];
+            if (alpha > 15) {
+              if (y < top) top = y;
+              if (y > bottom) bottom = y;
+              if (x < left) left = x;
+              if (x > right) right = x;
+            }
+          }
+        }
+
+        if (top >= bottom || left >= right) return;
+
+        const cropW = right - left + 1;
+        const cropH = bottom - top + 1;
+        if (cropW >= w * 0.96 && cropH >= h * 0.96) return;
+
+        const out = document.createElement('canvas');
+        out.width = cropW;
+        out.height = cropH;
+        out.getContext('2d').drawImage(img, left, top, cropW, cropH, 0, 0, cropW, cropH);
+        img.src = out.toDataURL('image/png');
+      } catch (_) {}
+    }
+
+    function cardMarkup(rawItem, idx) {
+      const d = sanitizeItem(rawItem, idx);
+      const c1 = resolveItemColor(d, 'color1');
+      const c2 = d.color2 ? resolveItemColor(d, 'color2') : c1;
+      const borderBg = buildCardBorderGradient(c1, c2, d.detalleCamiseta);
+      const imgUrl = getImageUrl(d.url);
+      const num = cleanJerseyText(d.numero);
+      const name = cleanJerseyText(d.nombre);
+      const hasPlayerMeta = Boolean(num || name);
+
+      return `<article class="card" style="--swatch:${escapeHtml(c1)};--swatch2:${escapeHtml(c2)};--card-border-bg:${borderBg};" data-idx="${idx}">
+        <div class="card-media" data-main-url="${escapeHtml(imgUrl)}">
+          <span class="card-index">${escapeHtml(d.temporada || 'S/F')}</span>
+          ${num ? `<span class="card-number-badge">#${escapeHtml(num)}</span>` : ''}
+          ${imgUrl
+            ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(d.equipo || d.club || 'Camiseta')}" loading="lazy" referrerpolicy="no-referrer" onload="autoCropImage(this)" onerror="this.dataset.failed='1';this.style.display='none';this.nextElementSibling.style.display='flex';this.parentElement.querySelectorAll('.card-carousel-arrow,.card-carousel-dots').forEach(el=>el.remove());">
+               <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${jerseySVG(c1, c2, num, d.deporte, d.detalleCamiseta, name)}</div>`
+            : `<div style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">${jerseySVG(c1, c2, num, d.deporte, d.detalleCamiseta, name)}</div>`
+          }
+        </div>
+        <div class="card-body">
+          <div class="card-meta-top">
+            <span>${escapeHtml(d.marca || 'Sin marca')}</span>
+            <span>${escapeHtml(d.tipo || '')}</span>
+          </div>
+          <h2 class="card-team">${escapeHtml(d.equipo || d.club || 'Sin equipo')}</h2>
+          <div class="card-club">${escapeHtml(d.club && d.club !== d.equipo ? d.club : '')}</div>
+          ${hasPlayerMeta ? `<div class="card-player">
+            ${name ? `<div class="card-player-row"><span class="card-player-key">Nombre</span><strong>${escapeHtml(name)}</strong></div>` : ''}
+            ${num ? `<div class="card-player-row"><span class="card-player-key">Dorsal</span><strong>#${escapeHtml(num)}</strong></div>` : ''}
+          </div>` : ''}
+          <div class="card-tags">
+            ${d.edicion ? `<span class="tag">${escapeHtml(d.edicion)}</span>` : ''}
+            ${d.autenticidad ? `<span class="tag">${escapeHtml(d.autenticidad)}</span>` : ''}
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function renderGallery(items) {
+      const container = document.getElementById('galleryContainer');
+      if (!groupByDecade) {
+        container.innerHTML = `<div class="gallery">${items.map((d, i) => cardMarkup(d, i)).join('')}</div>`;
+      } else {
+        const buckets = new Map();
+        items.forEach((d, i) => {
+          const dec = getDecade(d.temporada);
+          if (!buckets.has(dec)) buckets.set(dec, []);
+          buckets.get(dec).push({ d, i });
+        });
+        const ordered = [...buckets.entries()].sort((a, b) => parseInt(b[0], 10) - parseInt(a[0], 10));
+        container.innerHTML = ordered.map(([dec, entries]) => `
+          <section class="group-heading">
+            <h2 class="group-title">${escapeHtml(dec)}</h2>
+            <span class="group-count">${entries.length} piezas</span>
+          </section>
+          <div class="gallery">${entries.map(({ d, i }) => cardMarkup(d, i)).join('')}</div>
+        `).join('');
+      }
+
+      container.querySelectorAll('.card').forEach(el => {
+        el.addEventListener('click', () => openModalByIndex(Number(el.dataset.idx)));
+        initCardCarousel(el);
+      });
+    }
+
+    async function initCardCarousel(cardEl) {
+      const media = cardEl.querySelector('.card-media');
+      const img = media?.querySelector('img');
+      const mainUrl = media?.dataset.mainUrl;
+      if (!media || !img || !mainUrl) return;
+      if (media.querySelector('.card-carousel-dots')) return;
+      if (img.dataset.failed === '1' || img.style.display === 'none' || (img.complete && img.naturalWidth === 0)) return;
+
+      const urls = await findModalCarouselImages(mainUrl);
+      if (!Array.isArray(urls) || urls.length <= 1 || !media.isConnected) return;
+      if (img.dataset.failed === '1' || img.style.display === 'none' || (img.complete && img.naturalWidth === 0)) return;
+
+      let cur = 0;
+      const show = i => {
+        cur = (i + urls.length) % urls.length;
+        delete img.dataset.cropped;
+        img.src = urls[cur];
+        dotEls.forEach((b, j) => b.classList.toggle('active', j === cur));
+      };
+
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'card-carousel-arrow prev';
+      prevBtn.setAttribute('aria-label', 'Imagen anterior');
+      prevBtn.textContent = '‹';
+      prevBtn.addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'card-carousel-arrow next';
+      nextBtn.setAttribute('aria-label', 'Imagen siguiente');
+      nextBtn.textContent = '›';
+      nextBtn.addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+
+      const dots = document.createElement('div');
+      dots.className = 'card-carousel-dots';
+      const dotEls = urls.map((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `card-carousel-dot ${i === 0 ? 'active' : ''}`;
+        b.setAttribute('aria-label', `Imagen ${i + 1}`);
+        b.addEventListener('click', e => { e.stopPropagation(); show(i); });
+        dots.appendChild(b);
+        return b;
+      });
+
+      media.append(prevBtn, nextBtn, dots);
+    }
+
+    function renderTable(items) {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = items.map((d, i) => `<tr data-idx="${i}">
+        <td>${escapeHtml(d.temporada)}</td>
+        <td><strong>${escapeHtml(d.equipo)}</strong></td>
+        <td>${escapeHtml(d.club)}</td>
+        <td>${escapeHtml(d.pais)}</td>
+        <td>${escapeHtml(d.tipo)}</td>
+        <td>${escapeHtml(d.edicion)}</td>
+        <td>${escapeHtml(d.marca)}</td>
+        <td>${escapeHtml(cleanJerseyText(d.numero) || '—')}</td>
+        <td>${escapeHtml(cleanJerseyText(d.nombre) || '—')}</td>
+        <td>${escapeHtml(d.autenticidad)}</td>
+        <td>${escapeHtml(d.deporte)}</td>
+      </tr>`).join('');
+
+      tbody.querySelectorAll('tr').forEach(tr => {
+        tr.addEventListener('click', () => openModalByIndex(Number(tr.dataset.idx)));
+      });
+    }
+
+    function renderAnalytics(items) {
+      const specs = [
+        ['Equipos', 'equipo'], ['Clubes', 'club'], ['Marcas', 'marca'],
+        ['Países', 'pais'], ['Temporadas', 'temporada'], ['Ediciones', 'edicion']
+      ];
+      document.getElementById('rankCards').innerHTML = specs.map(([title, key]) => {
+        const counts = {};
+        items.forEach(d => { if (d[key]) counts[d[key]] = (counts[d[key]] || 0) + 1; });
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 7);
+        const max = sorted[0]?.[1] || 1;
+        return `<div class="rank-card">
+          <h3 class="rank-title"><span>${title}</span><span>${Object.keys(counts).length}</span></h3>
+          ${sorted.map(([name, count]) => `<div class="rank-row">
+            <div class="rank-meta"><span>${escapeHtml(name)}</span><strong>${count}</strong></div>
+            <div class="rank-bar"><div class="rank-fill" style="width:${Math.round((count / max) * 100)}%"></div></div>
+          </div>`).join('')}
+        </div>`;
+      }).join('');
+    }
+
+    function render() {
+      VISIBLE_ITEMS = getFiltered();
+      renderStats(VISIBLE_ITEMS);
+      renderChips();
+      document.getElementById('resultsCount').textContent = `${VISIBLE_ITEMS.length} de ${DATA.length} camisetas visibles`;
+
+      const stateBox = document.getElementById('stateBox');
+      const galleryEl = document.getElementById('galleryContainer');
+      const tableEl = document.getElementById('tableView');
+      const totalsEl = document.getElementById('totalesView');
+
+      if (!VISIBLE_ITEMS.length && currentView !== 'totales') {
+        stateBox.textContent = 'No hay camisetas que coincidan con los filtros actuales.';
+        stateBox.style.display = 'block';
+        galleryEl.style.display = 'none';
+        tableEl.style.display = 'none';
+        totalsEl.style.display = 'none';
+        return;
+      }
+
+      stateBox.style.display = 'none';
+      galleryEl.style.display = currentView === 'grid' ? 'block' : 'none';
+      tableEl.style.display = currentView === 'table' ? 'block' : 'none';
+      totalsEl.style.display = currentView === 'totales' ? 'block' : 'none';
+
+      if (currentView === 'grid') renderGallery(VISIBLE_ITEMS);
+      if (currentView === 'table') renderTable(VISIBLE_ITEMS);
+      if (currentView === 'totales') renderAnalytics(VISIBLE_ITEMS);
+    }
+
+    function syncUrlCam(camId) {
+      try {
+        if (window.location.protocol === 'blob:' || window.location.protocol === 'about:') return;
+        const url = new URL(window.location.href);
+        if (camId) url.searchParams.set('cam', camId);
+        else url.searchParams.delete('cam');
+        window.history.replaceState({}, '', url);
+      } catch (_) {}
+    }
+
+    async function openModalByIndex(idx, updateUrl = true) {
+      const rawItem = VISIBLE_ITEMS[idx];
+      if (!rawItem) return;
+      const d = sanitizeItem(rawItem, idx);
+      currentModalIndex = idx;
+      if (updateUrl) syncUrlCam(d.camId);
+
+      const prevBtnEl = document.getElementById('modalPrev');
+      const nextBtnEl = document.getElementById('modalNext');
+      if (prevBtnEl) prevBtnEl.disabled = currentModalIndex <= 0;
+      if (nextBtnEl) nextBtnEl.disabled = currentModalIndex >= VISIBLE_ITEMS.length - 1;
+
+      document.getElementById('modalRef').textContent = `ARCHIVO · ${d.temporada || 'S/F'} · ${d.deporte || 'DEPORTE'}`;
+      const imgUrl = getImageUrl(d.url);
+      const num = cleanJerseyText(d.numero);
+      const name = cleanJerseyText(d.nombre);
+      const c1 = resolveItemColor(d, 'color1');
+      const c2 = d.color2 ? resolveItemColor(d, 'color2') : '';
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="modal-grid">
+          <div class="modal-media" id="modalMedia">
+            ${imgUrl
+              ? `<div class="modal-carousel" id="modalCarousel">
+                   <img class="modal-carousel-image" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(d.equipo || d.club || 'Camiseta')}" referrerpolicy="no-referrer">
+                 </div>`
+              : `<div style="width:82%;">${jerseySVG(c1, c2 || c1, num, d.deporte, d.detalleCamiseta, name)}</div>`
+            }
+          </div>
+          <div class="modal-info">
+            <div class="modal-season">${escapeHtml(d.temporada || 'Temporada no indicada')}</div>
+            <h2 class="modal-title">${escapeHtml(d.equipo || d.club || 'Sin equipo')}</h2>
+            <div class="modal-sub">${escapeHtml(d.club && d.club !== d.equipo ? d.club : '')}</div>
+            <div class="specs-grid">
+              <div><span class="spec-label">Nombre / Jugador</span><span class="spec-val">${escapeHtml(name || '—')}</span></div>
+              <div><span class="spec-label">Dorsal (Nº)</span><span class="spec-val">${escapeHtml(num ? `#${num}` : '—')}</span></div>
+              <div><span class="spec-label">País</span><span class="spec-val">${escapeHtml(d.pais || '—')}</span></div>
+              <div><span class="spec-label">Marca</span><span class="spec-val">${escapeHtml(d.marca || '—')}</span></div>
+              <div><span class="spec-label">Tipo</span><span class="spec-val">${escapeHtml(d.tipo || '—')}</span></div>
+              <div><span class="spec-label">Edición</span><span class="spec-val">${escapeHtml(d.edicion || '—')}</span></div>
+              <div><span class="spec-label">Autenticidad</span><span class="spec-val">${escapeHtml(d.autenticidad || '—')}</span></div>
+              <div><span class="spec-label">Colores</span>${renderColorSwatches(c1, c2)}</div>
+              <div style="grid-column: 1 / -1;"><span class="spec-label">Corte / Patrón</span><span class="spec-val">${describePattern(d.detalleCamiseta, d.deporte, c1, c2)}</span></div>
+            </div>
+            ${d.notas ? `<div class="modal-notes">${escapeHtml(d.notas)}</div>` : ''}
+          </div>
+        </div>
+      `;
+
+      const fallbackSvgHtml = `<div style="width:82%;">${jerseySVG(c1, c2 || c1, num, d.deporte, d.detalleCamiseta, name)}</div>`;
+      const mediaBox = document.getElementById('modalMedia');
+      let mainImgFailed = false;
+      if (mediaBox && imgUrl) {
+        const carouselImg = mediaBox.querySelector('.modal-carousel-image');
+        if (carouselImg) {
+          carouselImg.addEventListener('error', () => {
+            mainImgFailed = true;
+            mediaBox.innerHTML = fallbackSvgHtml;
+          }, { once: true });
+        }
+      }
+
+      document.getElementById('modalOverlay').classList.add('open');
+
+      if (imgUrl) {
+        try {
+          const carousel = document.getElementById('modalCarousel');
+          const img = carousel?.querySelector('img');
+          if (!carousel || !img) return;
+
+          img.addEventListener('click', () => {
+            if (mainImgFailed || img.style.display === 'none') return;
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightbox').classList.add('open');
+          });
+
+          const urls = await findModalCarouselImages(imgUrl);
+          if (mainImgFailed || !Array.isArray(urls) || urls.length <= 1 || !carousel.isConnected) return;
+          if (img.complete && img.naturalWidth === 0) return;
+
+          let cur = 0;
+          const prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.className = 'carousel-arrow prev';
+          prevBtn.setAttribute('aria-label', 'Imagen anterior');
+          prevBtn.textContent = '‹';
+
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'carousel-arrow next';
+          nextBtn.setAttribute('aria-label', 'Imagen siguiente');
+          nextBtn.textContent = '›';
+
+          const dots = document.createElement('div');
+          dots.className = 'carousel-dots';
+          const dotEls = urls.map((_, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `carousel-dot ${i === 0 ? 'active' : ''}`;
+            b.setAttribute('aria-label', `Imagen ${i + 1}`);
+            b.addEventListener('click', e => { e.stopPropagation(); go(i); });
+            dots.appendChild(b);
+            return b;
+          });
+
+          const go = i => {
+            cur = (i + urls.length) % urls.length;
+            img.src = urls[cur];
+            dotEls.forEach((b, j) => b.classList.toggle('active', j === cur));
+          };
+
+          prevBtn.addEventListener('click', e => { e.stopPropagation(); go(cur - 1); });
+          nextBtn.addEventListener('click', e => { e.stopPropagation(); go(cur + 1); });
+
+          // Soporte swipe táctil en móvil
+          let touchStartX = 0;
+          carousel.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0]?.screenX || 0;
+          }, { passive: true });
+          carousel.addEventListener('touchend', e => {
+            const deltaX = (e.changedTouches[0]?.screenX || 0) - touchStartX;
+            if (Math.abs(deltaX) > 40) {
+              go(deltaX < 0 ? cur + 1 : cur - 1);
+            }
+          }, { passive: true });
+
+          carousel.append(prevBtn, nextBtn, dots);
+        } catch (_) {}
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      currentModalIndex = -1;
+      syncUrlCam(null);
+    }
+
+    function openFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const target = (params.get('cam') || window.location.hash.replace(/^#/, '') || '').trim().toUpperCase();
+      if (!target) return;
+      const idx = VISIBLE_ITEMS.findIndex(d => d.camId === target);
+      if (idx >= 0) openModalByIndex(idx, false);
+    }
+
+    document.getElementById('search').addEventListener('input', render);
+    document.getElementById('sortSelect').addEventListener('change', render);
+    document.getElementById('groupByDecade').addEventListener('change', e => {
+      groupByDecade = e.target.checked;
+      render();
+    });
+
+    document.getElementById('btnRandom').addEventListener('click', () => {
+      if (!VISIBLE_ITEMS.length) return;
+      const rndIdx = Math.floor(Math.random() * VISIBLE_ITEMS.length);
+      openModalByIndex(rndIdx);
+    });
+
+    document.getElementById('filterToggle').addEventListener('click', () => {
+      const drawer = document.getElementById('drawerFilters');
+      const open = drawer.classList.toggle('open');
+      document.getElementById('filterToggle').setAttribute('aria-expanded', String(open));
+    });
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentView = btn.dataset.view;
+        render();
+      });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', e => {
+      if (e.target.id === 'modalOverlay') closeModal();
+    });
+    document.getElementById('modalPrev').addEventListener('click', () => {
+      if (currentModalIndex > 0) openModalByIndex(currentModalIndex - 1);
+    });
+    document.getElementById('modalNext').addEventListener('click', () => {
+      if (currentModalIndex < VISIBLE_ITEMS.length - 1) openModalByIndex(currentModalIndex + 1);
+    });
+
+    document.getElementById('modalCopyLink').addEventListener('click', async () => {
+      const d = VISIBLE_ITEMS[currentModalIndex];
+      if (!d) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set('cam', d.camId);
+      const text = url.toString();
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const input = document.createElement('input');
+          input.value = text;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+        }
+      } catch (_) {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
+      const btn = document.getElementById('modalCopyLink');
+      const prev = btn.textContent;
+      btn.textContent = 'Copiado ✓';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    });
+
+    document.getElementById('lightbox').addEventListener('click', () => {
+      document.getElementById('lightbox').classList.remove('open');
+    });
+
+    document.addEventListener('keydown', e => {
+      const lb = document.getElementById('lightbox');
+      const modalOpen = document.getElementById('modalOverlay').classList.contains('open');
+      const tag = document.activeElement?.tagName;
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !modalOpen) {
+        e.preventDefault();
+        document.getElementById('search').focus();
+        return;
+      }
+      if (e.key === 'Escape') {
+        if (lb.classList.contains('open')) lb.classList.remove('open');
+        else if (modalOpen) closeModal();
+      } else if (modalOpen && e.key === 'ArrowLeft' && currentModalIndex > 0) {
+        openModalByIndex(currentModalIndex - 1);
+      } else if (modalOpen && e.key === 'ArrowRight' && currentModalIndex < VISIBLE_ITEMS.length - 1) {
+        openModalByIndex(currentModalIndex + 1);
+      }
+    });
+
+    fetchData(false);
+  </script>
+</body>
+
+</html>
