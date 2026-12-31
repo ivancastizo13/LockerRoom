@@ -1542,10 +1542,16 @@
       return null;
     }
 
+    const CAROUSEL_CACHE = new Map();
+
     async function findModalCarouselImages(mainUrl) {
       const main = getImageUrl(mainUrl);
       if (!main) return [];
-      if (!parseGitHubRawUrl(main)) return [main];
+      if (CAROUSEL_CACHE.has(main)) return CAROUSEL_CACHE.get(main);
+      if (!parseGitHubRawUrl(main)) {
+        CAROUSEL_CACHE.set(main, [main]);
+        return [main];
+      }
 
       const fileMatch = main.match(/^(.*\/)([^/?#]+?)(\.[^./?#]+)([?#].*)?$/);
       if (!fileMatch) return [main];
@@ -1594,7 +1600,9 @@
         }
       });
 
-      return urls.length > 1 ? urls : [main];
+      const result = urls.length > 1 ? urls : [main];
+      CAROUSEL_CACHE.set(main, result);
+      return result;
     }
 
     function buildCardBorderGradient(color1, color2, detalle) {
@@ -2366,7 +2374,11 @@
       if (idx >= 0) openModalByIndex(idx, false);
     }
 
-    document.getElementById('search').addEventListener('input', render);
+    let searchDebounceTimer = null;
+    document.getElementById('search').addEventListener('input', () => {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(render, 140);
+    });
     document.getElementById('sortSelect').addEventListener('change', render);
     document.getElementById('groupByDecade').addEventListener('change', e => {
       groupByDecade = e.target.checked;
